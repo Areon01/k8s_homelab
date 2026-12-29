@@ -1,0 +1,7 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - configmap-prometheus-kps-kube-prometheus-stack-prometheus-rulefiles-0.yaml
+  - persistentvolumeclaim-prometheus-kps-kube-prometheus-stack-prometheus-db-prometheus-kps-kube-prometheus-stack-prometheus-0.yaml
+  - service-prometheus-operated.yaml
+  - statefulset-prometheus-kps-kube-prometheus-stack-prometheus.yaml

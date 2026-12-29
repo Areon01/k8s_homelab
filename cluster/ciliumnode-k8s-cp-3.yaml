@@ -1,0 +1,36 @@
+apiVersion: cilium.io/v2
+kind: CiliumNode
+metadata:
+  labels:
+    beta.kubernetes.io/arch: amd64
+    beta.kubernetes.io/os: linux
+    kubernetes.io/arch: amd64
+    kubernetes.io/hostname: k8s-cp-3
+    kubernetes.io/os: linux
+    node-role.kubernetes.io/control-plane: ''
+    node.kubernetes.io/exclude-from-external-load-balancers: ''
+  name: k8s-cp-3
+  ownerReferences:
+  - apiVersion: v1
+    kind: Node
+    name: k8s-cp-3
+    uid: 556638b9-2a63-480b-acb9-d4176dc6c40f
+spec:
+  addresses:
+  - ip: 192.168.1.78
+    type: InternalIP
+  - ip: 10.0.100.3
+    type: CiliumInternalIP
+  alibaba-cloud: {}
+  azure: {}
+  bootid: 379b1293-d39f-496d-82a4-29b0abc33b0f
+  encryption: {}
+  eni: {}
+  health:
+    ipv4: 10.0.100.12
+  ingress:
+    ipv4: 10.0.100.11
+  ipam:
+    podCIDRs:
+    - 10.0.100.0/27
+    pools: {}

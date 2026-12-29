@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  labels:
+    app.kubernetes.io/managed-by: prometheus-operator
+    managed-by: prometheus-operator
+    prometheus-name: kps-kube-prometheus-stack-prometheus
+  name: prometheus-kps-kube-prometheus-stack-prometheus-rulefiles-0
+  namespace: monitoring
+  ownerReferences:
+  - apiVersion: monitoring.coreos.com/v1
+    blockOwnerDeletion: true
+    controller: true
+    kind: Prometheus
+    name: kps-kube-prometheus-stack-prometheus
+    uid: fe697cd4-9cd9-4d4a-acf1-fa75f7fa1c73

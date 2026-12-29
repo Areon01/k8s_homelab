@@ -1,0 +1,9 @@
+apiVersion: v1
+data:
+  loki.yaml: "apiVersion: 1\ndatasources:\n  - name: Loki\n    type: loki\n    access: proxy\n    url: http://loki.observability.svc.cluster.local:3100\n    isDefault: false\n    jsonData:\n      httpHeaderName1: \"X-Scope-OrgID\"\n    secureJsonData:\n      httpHeaderValue1: \"homelab\"\n"
+kind: ConfigMap
+metadata:
+  labels:
+    grafana_datasource: '1'
+  name: loki-datasource
+  namespace: monitoring

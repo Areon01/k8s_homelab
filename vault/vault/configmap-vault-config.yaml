@@ -1,0 +1,16 @@
+apiVersion: v1
+data:
+  extraconfig-from-values.hcl: "ui = true\n\nlistener \"tcp\" {\n  tls_disable = 1\n  address = \"[::]:8200\"\n  cluster_address = \"[::]:8201\"\n  # Enable unauthenticated metrics access (necessary for Prometheus Operator)\n  #telemetry {\n  #  unauthenticated_metrics_access = \"true\"\n  #}\n}\n\nstorage \"raft\" {\n  path = \"/vault/data\"\n  # Uncomment for Vault Enterprise redundancy zones (requires server.ha.raft.redundancyZones.enabled = true)\n  # autopilot_redundancy_zone = \"VAULT_REDUNDANCY_ZONE\"\n}\n\nservice_registration \"kubernetes\" {}\n\ndisable_mlock = true"
+kind: ConfigMap
+metadata:
+  annotations:
+    meta.helm.sh/release-name: vault
+    meta.helm.sh/release-namespace: vault
+  labels:
+    app.kubernetes.io/instance: vault
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: vault
+    app.kubernetes.io/version: 2.2.2
+    helm.sh/chart: vault-0.35.0
+  name: vault-config
+  namespace: vault

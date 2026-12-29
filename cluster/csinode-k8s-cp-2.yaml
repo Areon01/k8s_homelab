@@ -1,0 +1,13 @@
+apiVersion: storage.k8s.io/v1
+kind: CSINode
+metadata:
+  annotations:
+    storage.alpha.kubernetes.io/migrated-plugins: kubernetes.io/aws-ebs,kubernetes.io/azure-disk,kubernetes.io/azure-file,kubernetes.io/cinder,kubernetes.io/gce-pd,kubernetes.io/vsphere-volume
+  name: k8s-cp-2
+  ownerReferences:
+  - apiVersion: v1
+    kind: Node
+    name: k8s-cp-2
+    uid: 39cfc3f4-2726-4925-b1ab-3822d721755b
+spec:
+  drivers: null

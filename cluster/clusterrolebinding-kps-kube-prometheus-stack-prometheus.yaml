@@ -1,0 +1,24 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  annotations:
+    meta.helm.sh/release-name: kps
+    meta.helm.sh/release-namespace: monitoring
+  labels:
+    app: kube-prometheus-stack-prometheus
+    app.kubernetes.io/instance: kps
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: kube-prometheus-stack
+    app.kubernetes.io/version: 96.10.0
+    chart: kube-prometheus-stack-96.10.0
+    heritage: Helm
+    release: kps
+  name: kps-kube-prometheus-stack-prometheus
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: kps-kube-prometheus-stack-prometheus
+subjects:
+- kind: ServiceAccount
+  name: kps-kube-prometheus-stack-prometheus
+  namespace: monitoring

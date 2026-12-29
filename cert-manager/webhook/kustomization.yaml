@@ -1,0 +1,8 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - deployment-cert-manager-webhook.yaml
+  - role-cert-manager-webhook_dynamic-serving.yaml
+  - rolebinding-cert-manager-webhook_dynamic-serving.yaml
+  - service-cert-manager-webhook.yaml
+  - serviceaccount-cert-manager-webhook.yaml

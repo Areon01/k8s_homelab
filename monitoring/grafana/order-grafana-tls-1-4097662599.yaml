@@ -1,0 +1,32 @@
+apiVersion: acme.cert-manager.io/v1
+kind: Order
+metadata:
+  annotations:
+    acme.cert-manager.io/http01-override-ingress-name: kps-grafana
+    cert-manager.io/certificate-name: grafana-tls
+    cert-manager.io/certificate-revision: '1'
+    cert-manager.io/issue-temporary-certificate: 'true'
+    cert-manager.io/private-key-secret-name: grafana-tls-2rfmj
+  labels:
+    app.kubernetes.io/instance: kps
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: grafana
+    app.kubernetes.io/version: 13.4.1
+    helm.sh/chart: grafana-15.5.4
+  name: grafana-tls-1-4097662599
+  namespace: monitoring
+  ownerReferences:
+  - apiVersion: cert-manager.io/v1
+    blockOwnerDeletion: true
+    controller: true
+    kind: CertificateRequest
+    name: grafana-tls-1
+    uid: 59efc615-387b-4281-a543-a5619b84cfc6
+spec:
+  dnsNames:
+  - grafana.vllm.space
+  issuerRef:
+    group: cert-manager.io
+    kind: ClusterIssuer
+    name: letsencrypt-prod
+  request: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURSBSRVFVRVNULS0tLS0KTUlJQ2lEQ0NBWEFDQVFBd0FEQ0NBU0l3RFFZSktvWklodmNOQVFFQkJRQURnZ0VQQURDQ0FRb0NnZ0VCQUxiOAozVE1TaU0xNEkrNHZybGFybGtHRzRDeFpFdUFmM0djcG9OaVpzOUdTV3JKb29qYlhIUHoxNHRXNHFYK1BvVnduClZINUpiQTg4aEQ4OGRmNXpQbVdpTFRUQ1RsTTQrYk1CZHNiSnpYVzhvcGI1VmN1V09keE9WdlJ0ZEtuYVJjUi8KZm9weTFkb04wWmM0R0xkR0o0VG9jZUFJN0RuNXBlSThFUnU2QTZDSytFeDBsZ0ZhbnFQTUprODdxNkdEM2czRQpFN1lXdlF5TllYWHZ1anlJVE8vTkZxb2tTMVgwM0lRdUR3TEplM05nTmgvT3hjTlhoajNZT1JPNVpJaGZSd1NQClRNVkVHUHJ6dWN5WEJMMEtpZk9lU0lQVG44UXkzVW5aTUhXT1BaeXpURFBLb3ZGT1BSOFFhTEZxNjQwcUxxT28KMndoOUZBZ1ZHRmN4ZmRId29KRUNBd0VBQWFCRE1FRUdDU3FHU0liM0RRRUpEakUwTURJd0lBWURWUjBSQVFILwpCQll3RklJU1ozSmhabUZ1WVM1MmJHeHRMbk53WVdObE1BNEdBMVVkRHdFQi93UUVBd0lGb0RBTkJna3Foa2lHCjl3MEJBUXNGQUFPQ0FRRUFjVngyaGtpTS92RjBUNzZQc0Z0dGhENUxDN1RvNFFmc0hTUFJYR0ZIdGJsSlpQWk8KSXVWUUM5Y3dTbkhPNTJFTm4rOGxJRXE1Zm1obkUxQ1ppbUp0RW5xajl3eitBQ05vVlo1L1pvTjRERUdqTGY0agpycnJEekMvV2RKdWUwZlloT0hJZGNSWmF1eGlCYmNOMFNrTnovZG1qTk1hTUxVaHJTNXh4aXVXMHVIZVJzNlE1CjhaZnZSNzlhMFVSUytTVUVEdUVZYmpwbVFPT1ZCMW1VNE13RmVqK3QvYmpGODBaM3IxQjFZUEFsUFIvSUk5TUYKYVhwL0paWUEvM1QyQXJDN1d0b3VkeGxZQ1cwM3VNaUU4aWdqWjRNVHRBcmpZMWF4V2FoeEV0NndaMHB6aWpDdwpQNXhNbEo5MXgwb2d6Ly9HUWhGM1l6aUNjUklCVGhIamZlK01sUT09Ci0tLS0tRU5EIENFUlRJRklDQVRFIFJFUVVFU1QtLS0tLQo=

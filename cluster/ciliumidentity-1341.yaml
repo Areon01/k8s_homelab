@@ -1,0 +1,15 @@
+apiVersion: cilium.io/v2
+kind: CiliumIdentity
+metadata:
+  labels:
+    app: n8n
+    io.cilium.k8s.policy.cluster: default
+    io.cilium.k8s.policy.serviceaccount: default
+    io.kubernetes.pod.namespace: n8n
+  name: '1341'
+security-labels:
+  k8s:app: n8n
+  k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name: n8n
+  k8s:io.cilium.k8s.policy.cluster: default
+  k8s:io.cilium.k8s.policy.serviceaccount: default
+  k8s:io.kubernetes.pod.namespace: n8n

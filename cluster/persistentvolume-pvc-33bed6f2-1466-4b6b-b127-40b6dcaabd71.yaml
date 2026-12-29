@@ -1,0 +1,35 @@
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  annotations:
+    local.path.provisioner/selected-node: k8s-worker-1
+    pv.kubernetes.io/provisioned-by: rancher.io/local-path
+  finalizers:
+  - kubernetes.io/pv-protection
+  name: pvc-33bed6f2-1466-4b6b-b127-40b6dcaabd71
+spec:
+  accessModes:
+  - ReadWriteOnce
+  capacity:
+    storage: 10Gi
+  claimRef:
+    apiVersion: v1
+    kind: PersistentVolumeClaim
+    name: data-vault-0
+    namespace: vault
+    resourceVersion: '213525'
+    uid: 33bed6f2-1466-4b6b-b127-40b6dcaabd71
+  hostPath:
+    path: /opt/local-path-provisioner/pvc-33bed6f2-1466-4b6b-b127-40b6dcaabd71_vault_data-vault-0
+    type: DirectoryOrCreate
+  nodeAffinity:
+    required:
+      nodeSelectorTerms:
+      - matchExpressions:
+        - key: kubernetes.io/hostname
+          operator: In
+          values:
+          - k8s-worker-1
+  persistentVolumeReclaimPolicy: Delete
+  storageClassName: local-path
+  volumeMode: Filesystem

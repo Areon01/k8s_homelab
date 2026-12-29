@@ -1,0 +1,25 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  annotations:
+    cert-manager.io/issue-temporary-certificate: 'true'
+  name: openwebui-tls
+  namespace: ai-stack
+  ownerReferences:
+  - apiVersion: networking.k8s.io/v1
+    blockOwnerDeletion: true
+    controller: true
+    kind: Ingress
+    name: openwebui
+    uid: 98fd12fb-6195-4f73-b6e6-6680019341b9
+spec:
+  dnsNames:
+  - openwebui.vllm.space
+  issuerRef:
+    group: cert-manager.io
+    kind: ClusterIssuer
+    name: letsencrypt-prod
+  secretName: openwebui-tls
+  usages:
+  - digital signature
+  - key encipherment

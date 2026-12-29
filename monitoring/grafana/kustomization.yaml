@@ -1,0 +1,16 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - certificate-grafana-tls.yaml
+  - configmap-kps-grafana-config-dashboards.yaml
+  - configmap-kps-grafana-sidecar-reload.yaml
+  - configmap-kps-grafana.yaml
+  - deployment-kps-grafana.yaml
+  - externalsecret-grafana-admin.yaml
+  - externalsecret-grafana-postgres-credentials.yaml
+  - ingress-kps-grafana.yaml
+  - order-grafana-tls-1-4097662599.yaml
+  - persistentvolumeclaim-kps-grafana.yaml
+  - service-kps-grafana.yaml
+  - serviceaccount-kps-grafana.yaml
+  - servicemonitor-kps-grafana.yaml

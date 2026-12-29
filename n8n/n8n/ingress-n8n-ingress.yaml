@@ -1,0 +1,22 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: n8n-ingress
+  namespace: n8n
+spec:
+  ingressClassName: cilium
+  rules:
+  - host: n8n.vllm.space
+    http:
+      paths:
+      - backend:
+          service:
+            name: n8n
+            port:
+              number: 80
+        path: /
+        pathType: Prefix
+  tls:
+  - hosts:
+    - n8n.vllm.space
+    secretName: n8n-tls

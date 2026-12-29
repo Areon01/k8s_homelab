@@ -1,0 +1,9 @@
+apiVersion: v1
+data:
+  promtail.yaml: "server:\n  http_listen_port: 9080\n  grpc_listen_port: 0\n\npositions:\n  filename: /run/promtail/positions.yaml\n\nclients:\n  - url: http://loki.observability.svc.cluster.local:3100/loki/api/v1/push\n    tenant_id: homelab\n\nscrape_configs:\n  - job_name: kubernetes-pods\n    pipeline_stages:\n      - cri: {}\n    kubernetes_sd_configs:\n      - role: pod\n    relabel_configs:\n      - source_labels: [__meta_kubernetes_pod_label_logging]\n        action: drop\n        regex: \"false\"\n      - source_labels: [__meta_kubernetes_pod_node_name]\n        target_label: node\n      - source_labels: [__meta_kubernetes_namespace]\n        target_label: namespace\n      - source_labels: [__meta_kubernetes_pod_name]\n        target_label: pod\n      - source_labels: [__meta_kubernetes_pod_container_name]\n        target_label: container\n      - source_labels: [__meta_kubernetes_pod_label_app]\n        target_label: app\n      - source_labels: [__meta_kubernetes_pod_uid, __meta_kubernetes_pod_container_name]\n        target_label: __path__\n        separator: /\n        regex: (.+)/(.+)\n        replacement: /var/log/pods/*$1*/**/*$2*.log\n"
+kind: ConfigMap
+metadata:
+  labels:
+    app: promtail
+  name: promtail-config
+  namespace: observability

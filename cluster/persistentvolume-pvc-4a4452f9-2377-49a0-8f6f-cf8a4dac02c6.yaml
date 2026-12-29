@@ -1,0 +1,35 @@
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  annotations:
+    local.path.provisioner/selected-node: k8s-worker-5
+    pv.kubernetes.io/provisioned-by: rancher.io/local-path
+  finalizers:
+  - kubernetes.io/pv-protection
+  name: pvc-4a4452f9-2377-49a0-8f6f-cf8a4dac02c6
+spec:
+  accessModes:
+  - ReadWriteOnce
+  capacity:
+    storage: 10Gi
+  claimRef:
+    apiVersion: v1
+    kind: PersistentVolumeClaim
+    name: data-minio-3
+    namespace: observability
+    resourceVersion: '1301369'
+    uid: 4a4452f9-2377-49a0-8f6f-cf8a4dac02c6
+  hostPath:
+    path: /opt/local-path-provisioner/pvc-4a4452f9-2377-49a0-8f6f-cf8a4dac02c6_observability_data-minio-3
+    type: DirectoryOrCreate
+  nodeAffinity:
+    required:
+      nodeSelectorTerms:
+      - matchExpressions:
+        - key: kubernetes.io/hostname
+          operator: In
+          values:
+          - k8s-worker-5
+  persistentVolumeReclaimPolicy: Delete
+  storageClassName: local-path
+  volumeMode: Filesystem

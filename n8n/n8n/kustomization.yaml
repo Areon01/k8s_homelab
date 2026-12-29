@@ -1,0 +1,10 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - certificate-n8n-tls.yaml
+  - deployment-n8n.yaml
+  - externalsecret-n8n-auth.yaml
+  - ingress-n8n-ingress.yaml
+  - order-n8n-tls-1-945027892.yaml
+  - service-n8n.yaml
+  - serviceaccount-n8n-sa.yaml

@@ -1,0 +1,14 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: kubeadm:kubeadm-certs
+  namespace: kube-system
+rules:
+- apiGroups:
+  - ''
+  resourceNames:
+  - kubeadm-certs
+  resources:
+  - secrets
+  verbs:
+  - get

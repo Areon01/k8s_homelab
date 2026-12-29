@@ -1,0 +1,50 @@
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingWebhookConfiguration
+metadata:
+  annotations:
+    cert-manager.io/inject-ca-from-secret: cert-manager/cert-manager-webhook-ca
+    meta.helm.sh/release-name: cert-manager
+    meta.helm.sh/release-namespace: cert-manager
+  labels:
+    app: webhook
+    app.kubernetes.io/component: webhook
+    app.kubernetes.io/instance: cert-manager
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: webhook
+    app.kubernetes.io/version: v1.22.0
+    helm.sh/chart: cert-manager-v1.22.0
+  name: cert-manager-webhook
+webhooks:
+- admissionReviewVersions:
+  - v1
+  clientConfig:
+    caBundle: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUJ4akNDQVV1Z0F3SUJBZ0lVSmc5em1Oakc5Rk10NEZLMnE2WkNMZFdGbDVZd0NnWUlLb1pJemowRUF3TXcKSWpFZ01CNEdBMVVFQXhNWFkyVnlkQzF0WVc1aFoyVnlMWGRsWW1odmIyc3RZMkV3SGhjTk1qWXhNakkwTVRjMQpNRE0zV2hjTk1qY3hNakkwTVRjMU1ETTNXakFpTVNBd0hnWURWUVFERXhkalpYSjBMVzFoYm1GblpYSXRkMlZpCmFHOXZheTFqWVRCMk1CQUdCeXFHU000OUFnRUdCU3VCQkFBaUEySUFCS0dHMWVDNzRnbVZTQTh2NzRPcVRYZHIKZVJsUkFwckEwQzhZMVR5cWpDYk10Q2wrNDBiMVpTaE93YzFkQmRvVU9FZG5JTUVCenBHNCtRSGxuMzRjRFdiUwowRFZhQldvS1JmZWl6UjJNT3pYNVYra0JlTWJBd2JLQ0lERjFUMTFyUjZOQ01FQXdEZ1lEVlIwUEFRSC9CQVFECkFnS2tNQThHQTFVZEV3RUIvd1FGTUFNQkFmOHdIUVlEVlIwT0JCWUVGT0pWUTN6Y3JDcE1COHFXYktHenlzSW8Kc1Zvdk1Bb0dDQ3FHU000OUJBTURBMmtBTUdZQ01RQzFCNGQxaEFReUhlaVNJcUc2ZzhqZ2VtM2srZEsydlRydQpuRGRpTHhlV0ZveU5OOEYwbVQvQ2VjQzZnYUxCWWVRQ01RQ2RyQ2JIZlRycm5UcHJDQk1UU1lnQVpKc01XMEhtClF5YUVkSkxJcW5OdUF4NnZXWnRNbVFOeUpWSWR0YUM5QnZNPQotLS0tLUVORCBDRVJUSUZJQ0FURS0tLS0tCg==
+    service:
+      name: cert-manager-webhook
+      namespace: cert-manager
+      path: /validate
+      port: 443
+  failurePolicy: Fail
+  matchPolicy: Equivalent
+  name: webhook.cert-manager.io
+  namespaceSelector:
+    matchExpressions:
+    - key: cert-manager.io/disable-validation
+      operator: NotIn
+      values:
+      - 'true'
+  objectSelector: {}
+  rules:
+  - apiGroups:
+    - cert-manager.io
+    - acme.cert-manager.io
+    apiVersions:
+    - v1
+    operations:
+    - CREATE
+    - UPDATE
+    resources:
+    - '*/*'
+    scope: '*'
+  sideEffects: None
+  timeoutSeconds: 30

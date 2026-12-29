@@ -1,0 +1,7 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - role-cilium-ingress-secrets.yaml
+  - role-cilium-operator-ingress-secrets.yaml
+  - rolebinding-cilium-operator-ingress-secrets.yaml
+  - rolebinding-cilium-secrets.yaml

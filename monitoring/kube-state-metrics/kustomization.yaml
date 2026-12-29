@@ -1,0 +1,7 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - deployment-kps-kube-state-metrics.yaml
+  - service-kps-kube-state-metrics.yaml
+  - serviceaccount-kps-kube-state-metrics.yaml
+  - servicemonitor-kps-kube-state-metrics.yaml

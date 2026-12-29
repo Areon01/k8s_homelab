@@ -1,0 +1,20 @@
+apiVersion: cilium.io/v2
+kind: CiliumIdentity
+metadata:
+  labels:
+    app.kubernetes.io/instance: kps
+    app.kubernetes.io/name: grafana
+    app.kubernetes.io/version: 13.4.1
+    io.cilium.k8s.policy.cluster: default
+    io.cilium.k8s.policy.serviceaccount: kps-grafana
+    io.kubernetes.pod.namespace: monitoring
+  name: '2778'
+security-labels:
+  k8s:app.kubernetes.io/instance: kps
+  k8s:app.kubernetes.io/name: grafana
+  k8s:app.kubernetes.io/version: 13.4.1
+  k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name: monitoring
+  k8s:io.cilium.k8s.namespace.labels.name: monitoring
+  k8s:io.cilium.k8s.policy.cluster: default
+  k8s:io.cilium.k8s.policy.serviceaccount: kps-grafana
+  k8s:io.kubernetes.pod.namespace: monitoring

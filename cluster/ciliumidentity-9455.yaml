@@ -1,0 +1,34 @@
+apiVersion: cilium.io/v2
+kind: CiliumIdentity
+metadata:
+  labels:
+    app.kubernetes.io/instance: vault
+    app.kubernetes.io/name: vault
+    app.kubernetes.io/version: 2.2.2
+    component: server
+    helm.sh/chart: vault-0.35.0
+    io.cilium.k8s.policy.cluster: default
+    io.cilium.k8s.policy.serviceaccount: vault
+    io.kubernetes.pod.namespace: vault
+    vault-active: 'true'
+    vault-initialized: 'true'
+    vault-perf-standby: 'false'
+    vault-sealed: 'false'
+    vault-version: 2.2.2
+  name: '9455'
+security-labels:
+  k8s:app.kubernetes.io/instance: vault
+  k8s:app.kubernetes.io/name: vault
+  k8s:app.kubernetes.io/version: 2.2.2
+  k8s:component: server
+  k8s:helm.sh/chart: vault-0.35.0
+  k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name: vault
+  k8s:io.cilium.k8s.namespace.labels.name: vault
+  k8s:io.cilium.k8s.policy.cluster: default
+  k8s:io.cilium.k8s.policy.serviceaccount: vault
+  k8s:io.kubernetes.pod.namespace: vault
+  k8s:vault-active: 'true'
+  k8s:vault-initialized: 'true'
+  k8s:vault-perf-standby: 'false'
+  k8s:vault-sealed: 'false'
+  k8s:vault-version: 2.2.2

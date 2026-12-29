@@ -1,0 +1,27 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - cainjector/
+  - cert-manager/
+  - cilium-agent/
+  - cilium-envoy/
+  - cilium-operator/
+  - cilium/
+  - coredns/
+  - extension/
+  - headlamp/
+  - hubble-peer/
+  - kps/
+  - kube-dns/
+  - kubeadm:kubeadm/
+  - kubeadm:kubelet/
+  - kubeadm:nodes/
+  - kubelet/
+  - metrics-server/
+  - misc/
+  - service/
+  - system::leader/
+  - system:controller:bootstrap/
+  - system:controller:cloud/
+  - system:controller:token/
+  - ttl/

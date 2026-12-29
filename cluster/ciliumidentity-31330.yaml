@@ -1,0 +1,15 @@
+apiVersion: cilium.io/v2
+kind: CiliumIdentity
+metadata:
+  labels:
+    app: searxng
+    io.cilium.k8s.policy.cluster: default
+    io.cilium.k8s.policy.serviceaccount: default
+    io.kubernetes.pod.namespace: ai-stack
+  name: '31330'
+security-labels:
+  k8s:app: searxng
+  k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name: ai-stack
+  k8s:io.cilium.k8s.policy.cluster: default
+  k8s:io.cilium.k8s.policy.serviceaccount: default
+  k8s:io.kubernetes.pod.namespace: ai-stack

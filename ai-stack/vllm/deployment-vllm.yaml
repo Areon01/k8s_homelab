@@ -1,0 +1,67 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vllm
+  namespace: ai-stack
+spec:
+  progressDeadlineSeconds: 600
+  replicas: 0
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app: vllm
+  strategy:
+    rollingUpdate:
+      maxSurge: 25%
+      maxUnavailable: 25%
+    type: RollingUpdate
+  template:
+    metadata:
+      creationTimestamp: null
+      labels:
+        app: vllm
+    spec:
+      containers:
+      - args:
+        - -hf
+        - Qwen/Qwen2.5-0.5B-Instruct-GGUF:Q4_K_M
+        - --host
+        - 0.0.0.0
+        - --port
+        - '8000'
+        - -c
+        - '2048'
+        - -np
+        - '1'
+        - --api-key
+        - $(VLLM_API_KEY)
+        env:
+        - name: VLLM_API_KEY
+          valueFrom:
+            secretKeyRef:
+              key: VLLM_API_KEY
+              name: ai-stack-secrets
+        image: ghcr.io/ggml-org/llama.cpp:server
+        imagePullPolicy: IfNotPresent
+        name: llama
+        resources:
+          limits:
+            cpu: '2'
+            memory: 2Gi
+          requests:
+            cpu: '1'
+            memory: 1Gi
+        terminationMessagePath: /dev/termination-log
+        terminationMessagePolicy: File
+        volumeMounts:
+        - mountPath: /root/.cache
+          name: models-cache
+      dnsPolicy: ClusterFirst
+      restartPolicy: Always
+      schedulerName: default-scheduler
+      securityContext: {}
+      terminationGracePeriodSeconds: 30
+      volumes:
+      - name: models-cache
+        persistentVolumeClaim:
+          claimName: vllm-models

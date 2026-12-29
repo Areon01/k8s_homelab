@@ -1,0 +1,15 @@
+apiVersion: cilium.io/v2
+kind: CiliumIdentity
+metadata:
+  labels:
+    app: local-path-provisioner
+    io.cilium.k8s.policy.cluster: default
+    io.cilium.k8s.policy.serviceaccount: local-path-provisioner-service-account
+    io.kubernetes.pod.namespace: local-path-storage
+  name: '52871'
+security-labels:
+  k8s:app: local-path-provisioner
+  k8s:io.cilium.k8s.namespace.labels.kubernetes.io/metadata.name: local-path-storage
+  k8s:io.cilium.k8s.policy.cluster: default
+  k8s:io.cilium.k8s.policy.serviceaccount: local-path-provisioner-service-account
+  k8s:io.kubernetes.pod.namespace: local-path-storage

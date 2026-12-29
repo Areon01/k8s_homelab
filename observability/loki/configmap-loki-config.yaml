@@ -1,0 +1,9 @@
+apiVersion: v1
+data:
+  loki.yaml: "auth_enabled: true\n\nserver:\n  http_listen_port: 3100\n  grpc_listen_port: 9096\n\ncommon:\n  instance_addr: 127.0.0.1\n  path_prefix: /loki\n  storage:\n    s3:\n      s3: s3://${MINIO_USER}:${MINIO_PASSWORD}@minio.observability.svc.cluster.local:9000/loki-data\n      s3forcepathstyle: true\n      insecure: true\n  replication_factor: 1\n  ring:\n    kvstore:\n      store: inmemory\n\nschema_config:\n  configs:\n    - from: \"2026-01-01\"\n      store: tsdb\n      object_store: s3\n      schema: v13\n      index:\n        prefix: index_\n        period: 24h\n\nlimits_config:\n  retention_period: 168h\n  allow_structured_metadata: true\n\ncompactor:\n  working_directory: /loki/compactor\n  retention_enabled: true\n  delete_request_store: s3\n"
+kind: ConfigMap
+metadata:
+  labels:
+    app: loki
+  name: loki-config
+  namespace: observability
