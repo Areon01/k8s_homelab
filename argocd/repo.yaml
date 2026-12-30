@@ -1,0 +1,11 @@
+# argocd/repo.yaml
+apiVersion: v1
+kind: Secret
+metadata:
+  name: repo-k8s-homelab
+  namespace: argocd
+  labels:
+    argocd.argoproj.io/secret-type: repository
+stringData:
+  type: git
+  url: https://github.com/Areon01/k8s_homelab.git
