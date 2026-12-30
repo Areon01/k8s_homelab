@@ -3,7 +3,6 @@ kind: Ingress
 metadata:
   annotations:
     cert-manager.io/cluster-issuer: letsencrypt-prod
-    cert-manager.io/issue-temporary-certificate: 'true'
     ingress.cilium.io/force-https: disabled
   name: openwebui
   namespace: ai-stack
