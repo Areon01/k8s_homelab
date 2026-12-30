@@ -2,15 +2,13 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
   - ai-stack/
-  - cert-manager/
   - cilium-secrets/
-  - default/
   - external-secrets/
-  - kube-public/
-  - kube-system/
-  - local-path-storage/
   - monitoring/
   - n8n/
   - observability/
   - vault/
   - cluster/
+  - cert-manager/
+  - coredns/
+  
