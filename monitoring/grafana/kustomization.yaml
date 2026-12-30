@@ -9,7 +9,6 @@ resources:
   - externalsecret-grafana-admin.yaml
   - externalsecret-grafana-postgres-credentials.yaml
   - ingress-kps-grafana.yaml
-  - order-grafana-tls-1-4097662599.yaml
   - persistentvolumeclaim-kps-grafana.yaml
   - service-kps-grafana.yaml
   - serviceaccount-kps-grafana.yaml

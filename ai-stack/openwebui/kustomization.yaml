@@ -4,6 +4,5 @@ resources:
   - certificate-openwebui-tls.yaml
   - deployment-openwebui.yaml
   - ingress-openwebui.yaml
-  - order-openwebui-tls-1-1339444711.yaml
   - persistentvolumeclaim-openwebui-data.yaml
   - service-openwebui.yaml
