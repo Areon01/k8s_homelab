@@ -1,0 +1,25 @@
+injector:
+  enabled: false
+server:
+  affinity: |
+    podAntiAffinity:
+      requiredDuringSchedulingIgnoredDuringExecution:
+        - labelSelector:
+            matchLabels:
+              app.kubernetes.io/name: vault
+          topologyKey: kubernetes.io/hostname
+  dataStorage:
+    enabled: true
+    size: 10Gi
+  ha:
+    enabled: true
+    raft:
+      enabled: true
+      setNodeId: true
+    replicas: 3
+  resources:
+    limits:
+      memory: 512Mi
+    requests:
+      cpu: 250m
+      memory: 256Mi

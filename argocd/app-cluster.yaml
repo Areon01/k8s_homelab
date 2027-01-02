@@ -1,0 +1,33 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: cluster-config
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/Areon01/k8s_homelab.git
+    targetRevision: main
+    path: cluster
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: default
+  ignoreDifferences:
+    - group: cilium.io
+      kind: CiliumLoadBalancerIPPool
+      jqPathExpressions: [.status]
+    - group: cilium.io
+      kind: CiliumL2AnnouncementPolicy
+      jqPathExpressions: [.status]
+    - group: cert-manager.io
+      kind: ClusterIssuer
+      jqPathExpressions: [.status]
+    - group: external-secrets.io
+      kind: ClusterSecretStore
+      jqPathExpressions: [.status]
+  syncPolicy:
+    automated:
+      selfHeal: true
+      prune: false
+    syncOptions:
+      - ServerSideApply=true
