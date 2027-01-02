@@ -9,6 +9,8 @@ spec:
     repoURL: https://github.com/Areon01/k8s_homelab.git
     targetRevision: main
     path: monitoring/grafana
+    directory:
+      recurse: false
   destination:
     server: https://kubernetes.default.svc
     namespace: monitoring
